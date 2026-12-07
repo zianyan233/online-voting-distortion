@@ -2,7 +2,7 @@
 
 Yuanhongde Wang · [ORCID 0009-0002-0915-1481](https://orcid.org/0009-0002-0915-1481) · cs.GT · 7 December 2026
 
-[![Zenodo DOI pending](https://img.shields.io/badge/Zenodo-DOI%20pending-lightgrey)](.zenodo.json)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24927843.svg)](https://doi.org/10.5281/zenodo.24927843)
 
 [Read the paper (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Verification transcript](scripts/results.txt) · [Build status](BUILD_STATUS.txt)
 
@@ -61,4 +61,4 @@ The repository includes the generated bibliography and LaTeX auxiliary file so t
 
 ## Citation and licenses
 
-The manuscript and its sources in `paper/` are © 2026 Yuanhongde Wang, licensed under [CC BY 4.0](paper/LICENSE). The code, proof files, certificate data and accompanying software documentation use the [MIT License](LICENSE). The archive metadata describes the preprint. A Zenodo DOI is pending. [Citation metadata](CITATION.cff) · [Zenodo metadata](.zenodo.json)
+The manuscript and its sources in `paper/` are © 2026 Yuanhongde Wang, licensed under [CC BY 4.0](paper/LICENSE). The code, proof files, certificate data and accompanying software documentation use the [MIT License](LICENSE). The archive is deposited at [https://doi.org/10.5281/zenodo.24927843](https://doi.org/10.5281/zenodo.24927843). [Citation metadata](CITATION.cff) · [Zenodo metadata](.zenodo.json)
