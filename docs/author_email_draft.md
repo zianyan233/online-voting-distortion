@@ -10,7 +10,7 @@ In the model of Ghasemi, Seddighin and Seddighin, the optimal deterministic guar
 
 For every fixed electorate size n, Random Dictatorship’s bound of 3 − 2/n is sharp when the finite horizon can vary. I use the pointer-tree merge and terminal metric of Fujii, Oh and Sakaue. Assigning consecutive blocks of levels to individual voters lets the tree grow while n stays fixed. The manuscript credits your full-information results for the unrestricted constants 2 + √5 and 3.
 
-The manuscript, finite witnesses, and verification code will be available at [GitHub repository URL] and [Zenodo record or DOI]. I would welcome any corrections to the model comparison or the attribution, particularly the distinction between the two information models in the fixed-electorate result.
+The manuscript, finite witnesses, and verification code will be available at https://github.com/zianyan233/online-voting-distortion and [Zenodo record or DOI]. I would welcome any corrections to the model comparison or the attribution, particularly the distinction between the two information models in the fixed-electorate result.
 
 Best regards,
 
