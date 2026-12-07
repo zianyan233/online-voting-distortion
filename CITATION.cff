@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite the preprint when using these results or their verification code."
+title: "Exact Four-Candidate and Fixed-Electorate Distortion in Online Voting"
+type: software
+authors:
+  - family-names: Wang
+    given-names: Yuanhongde
+    orcid: "https://orcid.org/0009-0002-0915-1481"
+license: MIT
+keywords:
+  - online voting
+  - metric distortion
+  - computational social choice
+  - exact certificates
+  - Lean
+preferred-citation:
+  type: unpublished
+  title: "Exact Four-Candidate and Fixed-Electorate Distortion in Online Voting"
+  authors:
+    - family-names: Wang
+      given-names: Yuanhongde
+      orcid: "https://orcid.org/0009-0002-0915-1481"
+  year: 2026
+  notes: "Preprint in computer science and game theory (cs.GT)."

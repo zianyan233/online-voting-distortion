@@ -1,0 +1,18 @@
+{
+  "title": "Exact Four-Candidate and Fixed-Electorate Distortion in Online Voting",
+  "creators": [
+    {
+      "name": "Wang, Yuanhongde",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "description": "A preprint giving the optimal uniform deterministic metric distortion for four online candidate arrivals and the optimal randomized distortion at each fixed electorate size over finite horizons. The supplementary code checks the rational and algebraic certificates, the explicit finite elections, and the fixed-electorate ratio bounds.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "cc-by-4.0",
+  "keywords": ["cs.GT", "online voting", "metric distortion", "computational social choice", "formal verification"],
+  "related_identifiers": [
+    {"identifier": "10.48550/arXiv.2611.25709", "relation": "cites", "scheme": "doi"},
+    {"identifier": "10.48550/arXiv.2611.30683", "relation": "cites", "scheme": "doi"}
+  ]
+}

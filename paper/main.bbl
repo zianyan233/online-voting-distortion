@@ -1,0 +1,28 @@
+\begin{thebibliography}{1}
+
+\bibitem{charikar2021}
+Moses Charikar and Prasanna Ramakrishnan.
+\newblock Metric distortion bounds for randomized social choice.
+\newblock \href{https://arxiv.org/abs/2111.03694}{arXiv:2111.03694 [cs.GT]},
+  2021.
+
+\bibitem{fujii2026}
+Kaito Fujii, Yeeseok Oh, and Shinsaku Sakaue.
+\newblock Stay or switch? {Metric} distortion with online candidate arrivals.
+\newblock \href{https://arxiv.org/abs/2611.30683v1}{arXiv:2611.30683v1
+  [cs.GT]}, 2026.
+
+\bibitem{ghasemi2026}
+MohammadHossein Ghasemi, Masoud Seddighin, and Saeed Seddighin.
+\newblock Distortion in online voting.
+\newblock \href{https://arxiv.org/abs/2611.25709v1}{arXiv:2611.25709v1
+  [cs.GT]}, 2026.
+
+\bibitem{trureturing2026}
+{trureturing project}.
+\newblock The deterministic metric guarantee beyond three alternatives.
+\newblock
+  \href{https://the-omega-institute.github.io/trureturing-mdbook/Problems/ghasemi-seddighin-seddighin-2026-deterministic-metric-extension.html}{Online
+  proof record, 21 November}, 2026.
+
+\end{thebibliography}

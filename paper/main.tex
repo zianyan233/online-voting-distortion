@@ -1,0 +1,287 @@
+\documentclass[11pt,letterpaper]{article}
+% Keep the distributed PDF reproducible across runs of the same pdfTeX.
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{174F68}
+\usepackage[colorlinks=true,allcolors=link,bookmarks=false,
+  pdftitle={Exact Four-Candidate and Fixed-Electorate Distortion in Online Voting},
+  pdfauthor={Yuanhongde Wang},pdfsubject={Computer Science and Game Theory (cs.GT)}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\DeclareMathOperator{\SC}{SC}
+\DeclareMathOperator{\OPT}{OPT}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{F}
+\newcommand{\dlt}{\delta}
+\newcommand{\ord}{\succeq}
+\newcommand{\detv}{D_{\mathrm{det}}}
+\newcommand{\randv}{D_{\mathrm{rand}}}
+\raggedbottom
+\title{Exact Four-Candidate and Fixed-Electorate\\Distortion in Online Voting}
+\author{Yuanhongde Wang\thanks{An AI assistant helped develop the arguments, draft the text, and implement the verification. The accompanying Python replay checks the finite certificates exactly. Lean checks the polynomial and ratio algebra, including the 96 exceptional columns. The general voting and probability arguments are proved in the text.}\\[3pt]
+{\small\href{https://orcid.org/0009-0002-0915-1481}{ORCID 0009-0002-0915-1481}}}
+\date{7 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+When candidates arrive one at a time, how much does a fourth candidate cost? In the full-ranking model of Ghasemi, Seddighin and Seddighin, we determine the optimal deterministic terminal distortion for four candidates, uniformly over finite electorates. It is the positive zero of \(x^4+2x^3-8x^2-26x-97\), approximately \(3.767894700275\). The upper bound reduces the decision at the third arrival to 10,000 possible tuples of metric witnesses. Forty-four rational dual certificates exclude all but one tuple. Its five equality columns give a matching sequence of finite elections and a 42-voter example forcing \(109/29\). We also determine the randomized value when the electorate size \(n\) is fixed and the finite horizon may vary. Against oblivious inputs it equals \(3-2/n\), the guarantee of Random Dictatorship. The lower bound assigns long blocks of levels of a binary tree to individual voters. Fujii, Oh and Sakaue previously established the unrestricted constants \(2+\sqrt5\) and \(3\).
+\end{abstract}
+
+\section{Two finite-parameter questions}
+
+At the third arrival a rule that keeps the incumbent may lose its chance to select the third candidate. Switching has the symmetric risk. To decide which risk is smaller, the rule can use each voter's rankings of all three candidates, including the one already discarded. We show how to use these rankings when exactly one arrival remains. Our second question holds the number of voters fixed. Even with only three voters, a sufficiently long sequence of arrivals can make it difficult for a randomized rule to select a candidate that two voters prefer to the metric optimum.
+
+There are \(n\ge1\) labeled voters. Each has a strict ballot on \(m\ge1\) candidates. On arrival \(t\), the rule sees the restriction of every ballot to the first \(t\) candidates. The first arrival becomes incumbent. In each subsequent round the rule must keep the incumbent or select the new arrival. The rule may use voter identities, its entire history, and the values of \(n\) and \(m\). Distances arise from locations in one metric space, with coincident locations allowed. The strict ballots refine the weak orders by increasing distance. Write \(\SC(c)=\sum_i d(i,c)\) and \(\OPT=\min_c\SC(c)\), taking the minimum over all \(m\) candidates. If \(W\) is the terminal winner, the objective on an input \(I\) is \(\E[\SC(W)]/\OPT\), with \(0/0=1\) and positive cost over zero equal to infinity. For a randomized rule the input, including the metric, is fixed independently of its coins.
+
+Let \(\detv(n,m)\) and \(\randv(n,m)\) denote the infimum over the respective rules of the supremum of this objective over inputs. The order of the quantifiers in the following two results allows a rule to specialize to both parameters.
+
+\begin{theorem}[Four candidates]\label{thm:four}
+Let \(s\) be the unique positive root of \(P(s)=s^4-s^3-2s^2-s-5\). Then
+\[
+ \sup_{n\ge1}\detv(n,4)=2s-1=:K.
+\]
+The number \(K\) is the unique positive root of \(Q(x)=x^4+2x^3-8x^2-26x-97\), and \(3.76789470027<K<3.76789470028\). With 42 voters every deterministic rule has an input of distortion at least \(109/29>\sqrt{13}\).
+\end{theorem}
+
+\begin{theorem}[Fixed electorate]\label{thm:fixed}
+For each \(n\ge1\), \(\sup_{m\ge1}\randv(n,m)=3-2/n\). For every \(\varepsilon>0\) there is one finite horizon \(m=m(n,\varepsilon)\) at which every randomized rule admits an oblivious input of distortion at least \(3-2/n-\varepsilon\). Explicit finite horizons give lower bounds \(683/312\) for three voters and \(203/80\) for five.
+\end{theorem}
+
+Ghasemi, Seddighin and Seddighin introduced this online voting model, proved the sharp three-candidate value \(\sqrt{13}\), gave a deterministic \(2+\sqrt5\) upper bound for all horizons, and established the online Random Dictatorship bound \cite[Sect.~5]{ghasemi2026}. An earlier four-candidate certificate on twelve voters already forced \(11753/3253>\sqrt{13}\) \cite{trureturing2026}. Theorem~\ref{thm:four} identifies the sharp uniform value for that horizon.
+
+Fujii, Oh and Sakaue established the unrestricted full-information constants \(2+\sqrt5\) for deterministic rules and \(3\) against oblivious inputs for randomized rules \cite[Theorems 4.3, 4.4 and 4.7]{fujii2026}. Their deterministic obstruction can occur before the terminal round. It transfers to a known terminal horizon by filling later rounds with unanimously last candidates on long pendant edges. Their full-ranking randomized lower bound reaches the final round with a growing electorate. Their fixed-electorate argument for incumbent--challenger comparisons uses less information \cite[Theorem 3.13]{fujii2026}. Theorem~\ref{thm:fixed} matches the upper bound with \(n\) fixed even when a rule sees every prefix ranking.
+
+\section{Ten metric witnesses for a selected candidate}
+
+Fix a candidate \(w\). Call \(w\) safe at factor \(H\ge1\) on a full profile if \(\SC(w)\le H\SC(b)\) for every candidate \(b\) and every compatible metric. We use the biased-metric construction of Charikar and Ramakrishnan \cite{charikar2021} in the height formulation of Fujii, Oh and Sakaue \cite[Lemma 4.5]{fujii2026}. For a nonnegative height vector \(h\) with minimum zero and a ballot \(p\), put
+\[
+ F_p(h,w)=\min_{c:\, w\ord_p c}h_c,\qquad
+ \delta_p(h)=\max_{a\ord_p c}(h_a-h_c).
+\]
+Both extrema include the corresponding self-comparisons. Define \(S_p(h,w;H)=2F_p(h,w)-(H-1)\delta_p(h)\).
+
+\begin{lemma}\label{lem:heights}
+For four candidates, \(w\) is safe if and only if \(\sum_i S_{p_i}(h,w;H)\le0\) for each of ten vectors \(h\). Seven are the nonconstant binary vectors with \(h_w=1\). Three are the permutations of \((0,1,1,2)\) with \(h_w=2\).
+\end{lemma}
+
+\begin{proof}
+Given a violating metric and comparison candidate \(b\), set \(h_a=d(b,a)\). For every \(c\) ranked at or below \(w\),
+\(d(i,w)\le d(i,c)\le d(i,b)+h_c\). Also \(a\ord_i c\) implies
+\(h_a\le d(b,i)+d(i,a)\le2d(i,b)+h_c\). Hence \(F_i(h,w)\ge d(i,w)-d(i,b)\) and \(\delta_i(h)\le2d(i,b)\), where the subscript \(i\) refers to ballot \(p_i\). The total score is positive. Replacing \(h_a\) by \(\min(h_a,h_w)\) preserves \(F_i(h,w)\) and can only reduce \(\delta_i(h)\).
+
+Conversely, given heights, prescribe the edges
+\[
+ d(i,a)=\delta_i(h)/2+F_i(h,a),\qquad d(a,b)=\max(h_a,h_b)\quad(a\ne b).
+\]
+The candidate distances satisfy the triangle inequalities. Since \(h_a-\delta_i(h)\le F_i(h,a)\le h_a\) and \(F_i(h,a)\ge0\), the two edges to a voter have sum at least \(d(a,b)\) and absolute difference at most \(d(a,b)\). Shortest paths therefore preserve the specified edges. Quotienting zero-distance labels gives a metric. The suffix minima respect each ballot, and any candidate at height zero has optimal cost \(\sum_i\delta_i(h)/2\). A positive score gives a violation, also when this cost vanishes.
+
+Sort the capped heights with \(w\) last. Their successive gaps are \(a,b,c\ge0\). Subtract \(\min(a,c)(0,1,1,2)\) and \(b(0,0,1,1)\). The residue is \((a-c)(0,1,1,1)\) if \(a\ge c\), and \((c-a)(0,0,0,1)\) otherwise. On either cone \(F_p\) is linear because the vectors share a height order. For \(\delta_p\), let \(r_1,r_2,r_3\) be the three generators of the cone. Form the ten triples
+\[
+  (r_1(u)-r_1(v),\,r_2(u)-r_2(v),\,r_3(u)-r_3(v)),\qquad u\ord_p v .
+\]
+For each of the 24 ballots their coordinatewise maximum belongs to the list, on each cone. This finite check, reproduced by \texttt{check\_reduction}, gives one maximizing pair common to all three rays. Thus \(\delta_p\) is linear there as well. A positive total score requires a positive score on some generator. Permuting the candidates yields precisely the ten stated tests.
+\end{proof}
+
+\section{Selecting a viable incumbent with one arrival left}
+
+At round two retain a pairwise majority winner, breaking ties by arrival order. Denote this option by \(A\), the discarded option by \(B\), and the last two arrivals by \(C,D\). At round three call a choice \(w\in\{A,C\}\) viable if every insertion of \(D\) into the labeled ballots leaves at least one safe candidate in \(\{w,D\}\). The rule makes a viable choice and selects a safe candidate at round four. We prove that the rule can always act.
+
+\subsection{Two refinements of a common prefix}
+If neither choice is viable, there are two full profiles extending the same triple prefix. On the first, both \(A,D\) fail safety. On the second, both \(C,D\) fail. Lemma~\ref{lem:heights} gives a height for each failure. Write the four heights in output order \((A,D,C,D)\). For any one of the \(10^4\) tuples, a single voter supplies one of \(6\cdot4\cdot4=96\) columns. Choose a triple ballot \(p\), insert \(D\) independently on each branch to get \(l,r\), and record four scores using ballots \((l,l,r,r)\). The fifth entry is \(q_p=1\) if \(A\succ_p B\), and \(-1\) otherwise. In a simultaneous failure the first four totals are strictly positive and the fifth is nonnegative.
+
+At \(H_0=15/4\), multiply each score by four to obtain \(8F-11\delta\). A certificate is a vector \((u,v,y,z,\lambda)\ge0\) with \(u+v+y+z>0\) whose scalar product with each column is nonpositive. For clarity, let \(S_1,S_2,S_3,S_4\) denote these four integer-valued scores for a fixed tuple. For each of the six prefixes the certificate condition is
+\begin{equation}\label{eq:certificate}
+ \max_{l}\{u S_1(l)+v S_2(l)\}
+ +\max_{r}\{y S_3(r)+z S_4(r)\}+\lambda q_p\le0 .
+\end{equation}
+Each maximum uses the four insertions in its own branch. Summing over voters excludes simultaneous failure. The 44 vectors in the appendix satisfy this condition for 9,999 tuples in total. For the remaining tuple, in coordinate order \((A,B,C,D)\), the four heights are
+\begin{equation}\label{eq:hard}
+ (2,1,1,0),\qquad (1,1,0,1),\qquad (1,1,1,0),\qquad (1,0,1,1).
+\end{equation}
+The appendix specifies the exhaustive arithmetic check. All covered tuples remain excluded at \(K>H_0\) since their scores decrease weakly with the factor.
+
+\subsection{The exceptional dual}
+Descartes' rule of signs and the signs of \(P\) at the rational numbers \((1+3.76789470027)/2\) and \((1+3.76789470028)/2\) isolate \(s\). The identity \(Q(2s-1)=16P(s)\) and Descartes' rule for \(Q\) give the enclosure in Theorem~\ref{thm:four}.
+
+Use the scores \(F-(s-1)\delta\), half the scores at \(K\). Weight the four margins by \(1,s,s^2,s^3\) and the majority entry by \(3+s+s^2\). On a column write \(f_j,d_j\) for its suffix minimum and maximum drop at output \(j\), numbering from 1 to 4, and \(q=q_p\). After replacing \(s^4\) by \(s^3+2s^2+s+5\), the dual expression becomes \(\sum_{a=0}^3 c_a s^a\), where
+\[
+\begin{aligned}
+ c_0 &= f_1+d_1+3q-5d_4, & c_1 &= f_2+d_2-d_1+q-d_4,\\
+ c_2 &= f_3+d_3-d_2+q-2d_4, & c_3 &= f_4-d_3 .
+\end{aligned}
+\]
+All four coefficients are nonpositive on every column. Five columns give the zero polynomial and the other 91 give a strictly negative value at \(s>0\). Python and Lean independently enumerate the six triple ballots and the sixteen pairs of insertion positions to check the sign inequalities. Thus the exceptional tuple also excludes simultaneous failure. This proves viability and the upper bound.
+
+The executable rule avoids enumerating labeled completions. Tabulate the six triple-ballot counts. For each branch and each possible pair of heights, discard the pair if one of the nonzero two-weight slices of the 44 certificates gives a nonpositive total even after maximizing separately at each voter. If both branches retain pairs, their Cartesian product can only contain the exceptional tuple, by \eqref{eq:certificate} and opening majority. Compute the left branch's maximal total with weights \((1,s)\). Choose \(A\) if it is nonpositive. Otherwise the exceptional dual forces the right branch's maximal total with weights \((s^2,s^3)\) to be nonpositive, so choose \(C\). At round four apply Lemma~\ref{lem:heights}. After tabulation the number of score tests is independent of \(n\). Signs of nonzero rational polynomials of degree at most two at \(s\) can be resolved by bisection. Indeed, reduction of \(P\) modulo 3 has no monic divisor of degree one or two, as checked by trial division, so \(P\) is irreducible over the rationals.
+
+\section{The five tight columns give a lower bound}
+
+Start with an evenly divided comparison between the first two candidates. Whichever the rule retains, call it \(A\) and call the other \(B\). The five equality columns of the exceptional dual are given below. A word lists a ballot from best to worst. Both entries in each row restrict to the displayed triple. The multiplicities in the last column give one finite election tree.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Type & Triple & If \(A\) is retained & If \(C\) is selected & Voters\\
+\midrule
+1 & \(ABC\) & \(DABC\) & \(ABDC\) & 4\\
+2 & \(ABC\) & \(ABCD\) & \(ABDC\) & 2\\
+3 & \(BCA\) & \(BCDA\) & \(BDCA\) & 21\\
+4 & \(CAB\) & \(CDAB\) & \(DCAB\) & 13\\
+5 & \(CAB\) & \(CDAB\) & \(CABD\) & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Assign the 21 labels preferring \(B\) to type 3 and distribute the other 21 as shown. For whichever of the four terminal outputs occurs, construct the metric using its height vector in \eqref{eq:hard} and the corresponding full ballot column. The costs are
+\begin{center}
+\begin{tabular}{@{}ccrrrrc@{}}
+\toprule
+Third & Fourth & \(\SC(A)\) & \(\SC(B)\) & \(\SC(C)\) & \(\SC(D)\) & Distortion\\
+\midrule
+\(A\) & \(A\) & 83 & 41 & 26 & 22 & \(83/22\)\\
+\(A\) & \(D\) & \(99/2\) & \(57/2\) & \(27/2\) & \(103/2\) & \(103/27\)\\
+\(C\) & \(C\) & \(97/2\) & \(55/2\) & \(109/2\) & \(29/2\) & \(109/29\)\\
+\(C\) & \(D\) & \(63/2\) & \(21/2\) & \(75/2\) & \(79/2\) & \(79/21\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The least ratio is \(109/29>15/4>\sqrt{13}\). For a given deterministic rule, evaluate it successively on the balanced opening, the induced common triple, and the chosen full refinement. Its decisions determine one fixed input with the indicated metric. This preserves all observed labeled ballots, even for a rule that knows the horizon and uses voter identities.
+
+Each row of the cost table also has a dual certificate of optimality for its displayed winner against its minimum-cost comparison candidate. Use four candidate labels and five voter-type labels. There are 36 nonnegative pair distances, 252 triangle inequalities and 15 adjacent-ballot inequalities. Averaging over permutations of identical-type voters preserves feasibility and all costs, so one representative per type suffices. With \(\SC(b)=1\), maximize \(\SC(w)\). If \(U x\le0\) lists the inequalities and \(v_c\) is the coefficient vector for \(\SC(c)\), the sparse multipliers in \texttt{leaf\_metric\_duals.txt} satisfy
+\(y\ge0\) and \(U^\top y+H v_b-v_w\ge0\) for the displayed ratio \(H\). Multiplication by \(x\ge0\) certifies the upper bound for that comparison. The exhibited distances attain it.
+
+\subsection{Equalizing the four terminal ratios}
+
+Let \(a,b,c,d,e\) be the five row masses. Preserve the tie at round two by taking \(c=1/2\) and \(a=1/2-b-d-e\). Normalize costs by electorate mass. In the four leaf metrics the ratio is \(1+2\sum F/\sum\delta\). Computing the suffix minima and drops from the five ballots gives
+\[
+\begin{array}{c|cccc}
+ (w_3,w_4)&(A,A)&(A,D)&(C,C)&(C,D)\\ \hline
+ \sum F      &3/2-b &1-a   &1-e &1-d\\
+ \sum\delta  &1+b &1-d-e &1-d &1/2 .
+\end{array}
+\]
+Set \(t=s-1\). Equating the first, third and fourth numerators to \(t\) times the corresponding denominators yields
+\[
+ b=\frac{5-2s}{2s},\qquad d=\frac{3-s}{2},\qquad e=1-\frac{(s-1)^2}{2}.
+\]
+The remaining margin is a rational multiple of the quartic, namely
+\[
+ (1-a)-(s-1)(1-d-e)=-\frac{P(s)}{2s}=0 .
+\]
+The rational enclosure for \(s\) puts \(a,b,d,e\) in the respective intervals \((0.100,0.102)\), \((0.048,0.050)\), \((0.307,0.309)\), and \((0.041,0.043)\). In particular, all masses and all four denominators are positive. Approach \(b,d,e\) by positive rationals, keep \(c=1/2\), and define \(a\) by balance. Eventually all five masses are positive. Clearing denominators gives a finite labeled electorate at every step. All four ratios converge to \(2s-1\), so their minimum does too. Every rule at that electorate size has a leaf attaining at least the minimum. This proves the reverse inequality in Theorem~\ref{thm:four}.
+
+\begin{corollary}
+For each prescribed \(m\ge5\), \(K\le\sup_n\detv(n,m)\le2+\sqrt5\).
+\end{corollary}
+\begin{proof}
+Simulate the four-arrival tree with the rule already informed of \(m\). Append the remaining candidates as leaves at increasing distances along pendant edges from one old location. Choose the lengths large enough that all voters rank the newcomers last and their costs exceed every old cost. The fourth-round winner or a later newcomer must win. The upper bound is the all-horizons guarantee of Ghasemi, Seddighin and Seddighin.
+\end{proof}
+
+\section{A fixed electorate against oblivious inputs}
+
+For the upper bound in Theorem~\ref{thm:fixed}, sample one voter \(v\) uniformly and follow that voter's favorite throughout the process. Let \(a_v\) be the terminal favorite and \(b\) an optimum. For \(u\ne v\), the triangle inequality gives \(d(u,a_v)\le d(u,b)+2d(v,b)\). For \(v\) itself, \(d(v,a_v)\le d(v,b)\). Summing and then averaging over \(v\) gives
+\[
+ \E[\SC(a_v)]\le \SC(b)+\frac{2(n-1)}{n}\sum_v d(v,b)
+       =(3-2/n)\SC(b).
+\]
+This proves the Random Dictatorship guarantee \cite[Corollary 2]{ghasemi2026}, including a zero optimum. For \(n=1\) the bound is attained trivially.
+
+\subsection{A distribution on complete inputs}
+Fix \(n\ge2\). Let the leaves of a complete binary tree arrive from left to right. Each internal node \(v\) has an independent fair pointer to one child. Its \emph{champion} \(b_v\) is the leaf obtained by following pointers from \(v\). Assign to each level one exceptional voter, publicly and in advance. At a leaf every voter's list is a singleton. To construct the lists at an internal node, write \(l,r\) for its children. The exceptional voter puts the entire right list above the left list. Each other voter inserts the entire right list just below \(b_l\) in their left list. The two child orders are preserved. The root lists are the full ballots. We use the pointer tree, merge and terminal metric of Fujii, Oh and Sakaue \cite[Theorem 4.7]{fujii2026}. Our choice of exceptional voters will reuse the same \(n\) labels over arbitrarily many levels.
+
+\begin{lemma}[Information at the last leaf]\label{lem:hidden}
+When the last leaf of \(v\) arrives, the observations so far are independent of \(v\)'s pointer, even with all other pointers fixed. On entry to a fresh subtree its internal pointers are independent of the earlier history.
+\end{lemma}
+\begin{proof}
+The lists internal to \(v\) use child champions. Its own champion first affects a comparison outside \(v\) when an ancestor uses a left-child champion influenced by \(v\), and compares it with an arriving leaf from the ancestor's right child. That arrival is later than the last leaf of \(v\). At an ancestor where \(v\) is on the right, its leaves enter as a single ordered block. Comparisons against earlier outside leaves depend only on the insertion point in the completed left list. Equivalently, for any two leaves their comparison is fixed at their lowest common ancestor, using the left child's lists and champion. Before visiting a fresh subtree no such comparison between seen leaves can use a pointer in it. Fixing the private coins makes every earlier decision a function of these same observations.
+\end{proof}
+
+Fix two distinct voter labels \(i,j\). Let \(E_v\) be the event that, at the end of \(v\), the incumbent is a leaf in \(v\) and both voters place it weakly above \(b_v\) in their lists. If it lies in a child \(u\), then it was incumbent at the end of \(u\), since a discarded leaf cannot return.
+
+\begin{lemma}[Descent and a block bound]\label{lem:block}
+If \(E_v\) holds, \(E_u\) holds in the child containing the incumbent. If \(i\) or \(j\) is exceptional at \(v\), that child must also be the one indicated by \(v\)'s pointer. For a block of \(h\) consecutive levels having the same member of the pair exceptional, every node at the top of the block has survival probability at most \(2/(h+2)\).
+\end{lemma}
+\begin{proof}
+If the pointer chooses the incumbent's child, the two child lists give the descent assertion directly. If the incumbent is on the left and the pointer goes right, only a nonexceptional voter can support the incumbent, and that voter must rank it at least as high as \(b_l\). Thus both support it against \(b_l\), and neither is exceptional. If the incumbent is on the right and the pointer goes left, only the exceptional voter can support it against \(b_l\). Two distinct voters cannot both do so. These cases give both implications, including on levels above the block.
+
+Fix the coins. Bound survival uniformly in all strategies and entry incumbents, allowing arbitrary subtrees below the block and fixed external pointers. Put \(u_0=1\). At a node with \(j\ge1\) levels of the block remaining, let \(a\le u_{j-1}\) be the probability that the left child survives. On that event, survival at the parent still requires its hidden pointer to match the side selected, which has conditional probability at most \(1/2\). On failure of the left child, success requires survival of the right child and a right pointer. Condition on the completed left subtree. The right subtree remains fresh, its entry state is allowed by the induction hypothesis, and its success is independent of the parent's pointer by Lemma~\ref{lem:hidden}. Consequently,
+\[
+ \Pr(E_v)\le \tfrac12 a+\tfrac12(1-a)u_{j-1}
+ \le u_{j-1}-\tfrac12 u_{j-1}^2=:u_j .
+\]
+This recurrence stays in \([0,1]\). The map \(x\mapsto x-x^2/2\) is increasing there. At \(x=2/(j+2)\) its value is \(2(j+1)/(j+2)^2\le2/(j+3)\). Induction gives \(u_h\le2/(h+2)\).
+\end{proof}
+
+\subsection{From pair survival to distortion}
+Fix \(\eta>0\). Use consecutive blocks from the root downward, with voters \(1,\ldots,n-1\) exceptional in order. If \(k\) levels precede a block, choose a positive integer length \(L\) satisfying
+\[
+                    2^k\,\frac{2}{L+2}\le\eta .
+\]
+The resulting tree has finite depth and depends only on \(n,\eta\). Every pair contains at least one designated voter. Root survival implies survival at one of the \(2^k\) nodes at the top of that voter's block. Lemma~\ref{lem:block} and a union bound give \(\Pr(E_{\rm root})\le\eta\) for that pair, for any rule.
+
+Let \(J\) count voters placing the final winner at least as high as the root champion \(b\). Then \(\binom{J}{2}\) counts the surviving pairs, and \(J\le1+\binom{J}{2}\) for all integers \(J\ge0\). Linearity of expectation gives \(\E[J]\le1+\binom n2\eta\). For the fixed pointer realization, give each voter distance 1 to candidates ranked at least as high as \(b\) and distance 3 to the rest. Distinct voters are at distance 2 from one another, as are distinct candidates. In a mixed triangle the pair of cross distances has sum at least 2 and difference at most 2, so this defines a metric compatible with the full rankings. Every candidate costs at least \(n\), and \(b\) costs exactly \(n\). The selected candidate costs \(3n-2J\). Averaging over both sources of randomness gives
+\[
+ \frac{\E[\SC(W)]}{n}\ge
+ 3-\frac{2}{n}\left(1+\binom n2\eta\right)
+ =3-\frac2n-(n-1)\eta .
+\]
+Take \(\eta\le\varepsilon/(n-1)\). For each rule at this horizon, some fixed realization of the pointers achieves at least the displayed expected ratio over the rule's own coins. This yields the required oblivious input and completes Theorem~\ref{thm:fixed}.
+
+\begin{example}[Three and five voters]
+For \(n=3\), take two blocks of lengths \(24\) and \(32\cdot2^{24}-2\). Each pair containing voter 1 has survival probability at most \(1/13\). The remaining pair has probability at most \(2^{24}\cdot 2/(32\cdot2^{24})=1/16\). The horizon is \(2^{536870934}\) and the lower bound is
+\[
+             3-\frac23\left(1+\frac2{13}+\frac1{16}\right)=\frac{683}{312}.
+\]
+For \(n=5\) choose \(L=128\cdot2^k-2\) in each of four blocks. Every pair has survival probability at most \(1/64\), giving \(3-\frac25(1+10/64)=203/80>5/2\). These horizons specify finite constructions by recursion. For a smaller exact computation, take three voters and three levels, with a different exceptional voter at each level. The \(2^7=128\) pointer assignments yield 12 distinct ordinal profiles. Backward induction, aggregating terminal costs over assignments compatible with each observed prefix and minimizing over keep or switch, gives a Bayes distortion of \(331/192\) at \(m=8\).
+\end{example}
+
+\section{Consequences and remaining parameters}
+
+The fourth candidate raises the sharp deterministic guarantee above the three-candidate value by approximately \(0.1623\). The five tight paired ballots identify both the obstruction to the round-three decision and the proportions of voters that make its two branches equally costly. For a prescribed fifth arrival the padding argument gives a lower bound, while the exact value at \(m=5\) remains undetermined by this analysis.
+
+For randomization, fixing \(n\) leaves a deficit of exactly \(2/n\) below the unrestricted value. The lower bound uses finite horizons that grow quickly even for small electorates. Determining \(\randv(n,m)\) at moderate horizons, or bounding the smallest \(m\) that forces a given additive error, would quantify how much of the fixed-electorate limit occurs in shorter elections. The averaging argument uses an input fixed before the private coins are drawn.
+
+\appendix
+\section{Replaying the finite certificates}
+
+For each selectable output \(w\), generate \(H(w)\) by enumerating the seven binary and three ternary heights of Lemma~\ref{lem:heights}. Start with
+\(H(A)\times H(D)\times H(C)\times H(D)\). For each row of weights below, remove all tuples satisfying \eqref{eq:certificate} on all six prefixes. Each entry in the table is one vector \((u,v,y,z,\lambda)\). The order of removals does not affect the residual set.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\multicolumn{3}{c}{Rational certificates at \(H_0=15/4\)}\\
+\midrule
+\((8,0,11,0,0)\) & \((31,57,33,0,0)\) & \((3,0,4,5,0)\)\\
+\((8,11,0,0,0)\) & \((589,819,264,627,0)\) & \((71,0,48,66,1520)\)\\
+\((16,11,0,0,0)\) & \((837,3139,776,1843,0)\) & \((1,0,1,0,5)\)\\
+\((11,0,4,0,0)\) & \((1464,3477,2755,1595,0)\) & \((117,0,149,76,1805)\)\\
+\((3,0,8,8,0)\) & \((0,0,11,8,0)\) & \((1,0,1,0,13)\)\\
+\((31,0,57,64,0)\) & \((1,1,0,0,5)\) & \((323,136,112,266,1911)\)\\
+\((0,0,11,4,0)\) & \((62,171,161,0,589)\) & \((7,0,41,73,496)\)\\
+\((1,0,0,0,8)\) & \((13,7,12,0,0)\) & \((247,0,356,143,1311)\)\\
+\((3,0,5,0,31)\) & \((1178,1961,1288,3059,11191)\) & \((968,571,760,1805,0)\)\\
+\((17,0,40,95,589)\) & \((5,0,6,0,128)\) & \((1843,1067,930,2507,0)\)\\
+\((11,0,11,5,0)\) & \((5,0,11,6,95)\) & \((3,2,0,0,31)\)\\
+\((31,145,97,0,0)\) & \((73,0,29,76,853)\) & \((7,41,73,0,496)\)\\
+\((608,1444,1092,1787,0)\) & \((297,108,437,184,5225)\) & \((1288,3059,837,4166,0)\)\\
+\((62,290,97,0,0)\) & \((117,76,161,0,1997)\) & \((1176,4085,3969,2365,638)\)\\
+\((3,5,0,0,31)\) & \((7,0,48,66,496)\) & \\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, the row \((8,0,11,0,0)\) uses only the two incumbent scores. Other rows use positive weight on the opening comparison when a prefix with a majority for \(B\) would otherwise satisfy the four strict inequalities. The Python replay reconstructs the score columns as integers and returns the singleton \eqref{eq:hard}. No numerical LP tolerance enters this check. The optional discovery program uses floating-point linear programming to propose weights, then checks the proposed rational certificates.
+
+The executable rule also passes every canonical profile of sizes one through four with \(A\) a weak opening majority, a total of 13,351 profiles and 127 distinct triple prefixes. The lower-bound replay checks all triples of distances on the nine labels at each of the four leaves and verifies the sparse duals with rational arithmetic. The randomized replay checks pointer hiding and descent in the eight-leaf tree and solves its finite decision problem. Its tests for the large three- and five-voter witnesses evaluate the analytic bounds from the block recurrence.
+
+The companion Lean file checks the existence, uniqueness, enclosure and comparisons for the positive root of \(Q\), reconstructs the 96 exceptional columns from the ballots and heights, and proves the four limiting margin identities. It also verifies the block recurrence bound, the fixed-electorate ratio algebra and the two finite numerical bounds. The reproduction commands, expected transcript and verification log accompany the manuscript.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

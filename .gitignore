@@ -1,0 +1,6 @@
+__pycache__/
+.lake/
+.build/
+paper/*.blg
+paper/*.log
+paper/*.out

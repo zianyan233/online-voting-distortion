@@ -1,0 +1,53 @@
+Exact Four-Candidate and Fixed-Electorate Distortion in Online Voting
+Yuanhongde Wang | ORCID 0009-0002-0915-1481 | cs.GT
+Verification date 2026-12-07
+
+MANUSCRIPT  PASS
+  Toolchain: pdfTeX 1.40.25 (TeX Live 2023/Debian), BibTeX 0.99d.
+  From paper/:
+    pdflatex -halt-on-error main.tex && bibtex main && pdflatex -halt-on-error main.tex && pdflatex -halt-on-error main.tex
+  All four commands exited 0 in the working tree and in a separate checkout
+  of the distribution files. Each pass had 0 warnings, 0 errors, 0 undefined
+  references/citations, 0 overfull boxes, and 0 underfull boxes.
+  The checkout includes main.aux and main.bbl for first-pass references.
+  The rebuilt 9-page PDF matched the distributed PDF byte-for-byte.
+  The 44 vectors printed in the appendix match scripts/dual_weights.txt.
+
+EXACT CERTIFICATE REPLAY  PASS
+  Toolchain: Python 3.12.3, standard library, OPENBLAS_NUM_THREADS=1.
+  scripts/verify.sh exited 0.
+  diff -u scripts/results.txt <replayed-output> exited 0 in both checkouts.
+  44 rational duals covered 9,999 tuples. All 96 exceptional columns passed.
+  The only five tight columns were the five rows of the lower-bound tree.
+  Four feasible leaf metrics and four matching LP duals gave ratios
+  83/22, 103/27, 109/29, 79/21. All 13,351 small canonical profiles passed.
+  The 128 pointer assignments gave 12 ordinal profiles and Bayes value 331/192.
+  The larger finite examples gave 683/312 and 203/80 by the block bound.
+  Optional discovery also ran with NumPy 2.5.5 and SciPy 1.18.1 and
+  reproduced the source probe's numerical discovery transcript exactly.
+
+LEAN  PASS
+  Lean 4.33.1, Lake 5.0.0, mathlib 0df444a360eaa60ab8c11dca51a86af692955474.
+  From the repository root:
+    PATH="$HOME/.elan/bin:$PATH" lake --dir "$HOME/open-math-agents/.oma/formal-conjectures" env lean lean/OnlineVotingDistortion.lean
+  Exit 0, 0 warnings, 0 errors, 0 sorry or admit placeholders.
+  All 13 public theorem declarations report exactly
+    [propext, Classical.choice, Quot.sound]
+  The requested command in the separate checkout reproduced the checked-in
+  verification.log byte-for-byte. The repository's own pinned Lake project
+  produced the identical log using a read-only mount of the installed packages.
+  Lean covers the quartic and its positive root, the 96 exceptional column
+  inequalities, equalization of the four limiting ratios, the 42-voter
+  numerical comparison, block decay, telescoping, and fixed-n ratio algebra.
+  The probabilistic and metric arguments are given in paper/main.tex.
+
+METADATA  PASS
+  CITATION.cff validated against the official CFF 1.2.0 JSON schema.
+  The citation and archive titles and ORCIDs agree. The Zenodo record is
+  publication/preprint with license cc-by-4.0. The code license is MIT.
+  The author correspondence is a local draft. The Zenodo DOI is pending.
+
+SHA-256
+  ec43c52db7bdb66caf7b4c56e1d7e164310dbb4be7e435c7d13af75deb617ede  paper/main.pdf
+  14af3df2817b67693125d384e5dde49ba5ab1dbb9e0e8c637d37d935aa37c89c  scripts/results.txt
+  51ac5a219e713ee0a394cd9d6c84a996511e203ab5473a06b31001a246fb9415  lean/verification.log
